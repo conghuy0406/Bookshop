@@ -1,0 +1,68 @@
+CREATE DATABASE IF NOT EXISTS web_bansach;
+USE web_bansach;
+
+-- Bảng account
+CREATE TABLE account (
+    username VARCHAR(100) PRIMARY KEY,
+    password VARCHAR(100),
+    ten VARCHAR(100),
+    Quyen INT(11)
+);
+
+-- Bảng khachhang
+CREATE TABLE khachhang (
+    sdt INT(11) PRIMARY KEY,
+    GioiTinh BIT(1),
+    HoTen VARCHAR(100),
+    DiaChi VARCHAR(100),
+    username VARCHAR(100),
+    FOREIGN KEY (username) REFERENCES account(username)
+);
+
+-- Bảng donhang
+CREATE TABLE donhang (
+    SoDH INT(11) PRIMARY KEY,
+    NgayDH DATE,
+    TinhTrang INT(11),
+    username VARCHAR(100),
+    FOREIGN KEY (username) REFERENCES account(username)
+);
+
+-- Bảng chitietdonhang
+CREATE TABLE chitietdonhang (
+    SoDH INT(11),
+    MaS VARCHAR(10),
+    SoLuong INT(11),
+    VAT INT(11),
+    GiamGia INT(11),
+    PRIMARY KEY (SoDH, MaS),
+    FOREIGN KEY (SoDH) REFERENCES donhang(SoDH),
+    FOREIGN KEY (MaS) REFERENCES sach(MaS)
+);
+
+-- Bảng sach
+CREATE TABLE sach (
+    MaS VARCHAR(10) PRIMARY KEY,
+    TenS VARCHAR(100),
+    MaNXB VARCHAR(10),
+    MoTa TEXT,
+    MoTaDai TEXT,
+    Gia BIGINT(20),
+    HinhAnh TEXT,
+    MaLS VARCHAR(10),
+    SoLuong INT(11),
+    FOREIGN KEY (MaNXB) REFERENCES nxb(MaNXB),
+    FOREIGN KEY (MaLS) REFERENCES loaisach(MaLS)
+);
+
+-- Bảng nxb
+CREATE TABLE nxb (
+    MaNXB VARCHAR(10) PRIMARY KEY,
+    TenNXB VARCHAR(100)
+);
+
+-- Bảng loaisach
+CREATE TABLE loaisach (
+    MaLS VARCHAR(10) PRIMARY KEY,
+    TenLS VARCHAR(100)
+);

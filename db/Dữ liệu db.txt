@@ -1,0 +1,147 @@
+-- Thêm dữ liệu vào bảng ChucVu (Chức vụ)
+INSERT INTO chucvu (MaCV, TenCV) VALUES
+('CV01', 'Quản lý'),
+('CV02', 'Nhân viên bán hàng'),
+('CV03', 'Nhân viên kho');
+
+-- Thêm dữ liệu vào bảng LoaiKH (Loại khách hàng)
+INSERT INTO loaikh (MaLKH, TenLKH) VALUES
+('LKH01', 'Khách hàng thường'),
+('LKH02', 'Khách hàng VIP'),
+('LKH03', 'Khách hàng tiềm năng');
+
+-- Thêm dữ liệu vào bảng NXB (Nhà xuất bản)
+INSERT INTO nxb (MaNXB, TenNXB) VALUES
+('NXB01', 'NXB Kim Đồng'),
+('NXB02', 'NXB Trẻ'),
+('NXB03', 'NXB Giáo dục');
+
+-- Thêm dữ liệu vào bảng LoaiSach (Loại sách)
+INSERT INTO loaisach (MaLS, TenLS) VALUES
+('LS01', 'Văn học'),
+('LS02', 'Khoa học viễn tưởng'),
+('LS03', 'Lịch sử'),
+('LS04', 'Giáo dục'),
+('LS05', 'Thiếu nhi'),
+('LS06', 'Kinh tế');
+
+-- Thêm dữ liệu vào bảng NhanVien (Nhân viên)
+INSERT INTO nhanvien (MaNV, TenNV, DC, GT, MaCV) VALUES
+('NV01', 'Nguyễn Văn A', 'Hà Nội', 1, 'CV01'),
+('NV02', 'Trần Thị B', 'TP. HCM', 0, 'CV02'),
+('NV03', 'Lê Minh C', 'Đà Nẵng', 1, 'CV03');
+
+-- Thêm dữ liệu vào bảng KhachHang (Khách hàng)
+INSERT INTO khachhang (MaKH, TenKH, DC, GT, MaLKH) VALUES
+('KH01', 'Hoàng Anh', 'Hà Nội', 1, 'LKH01'),
+('KH02', 'Phạm Linh', 'Hải Phòng', 0, 'LKH02'),
+('KH03', 'Đỗ Tuấn', 'Đà Nẵng', 1, 'LKH03');
+
+-- Thêm dữ liệu vào bảng Sach (Sách)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S01', 'Truyện Kiều', 'NXB01', 'Tác phẩm kinh điển', 100000, 'kieu.jpg', 'LS01'),
+('S02', 'Chí Phèo', 'NXB02', 'Văn học hiện thực', 120000, 'chipheo.jpg', 'LS01'),
+('S03', 'Tắt đèn', 'NXB03', 'Tác phẩm hiện thực', 90000, 'tatden.jpg', 'LS01'),
+('S04', 'Dune', 'NXB01', 'Khoa học viễn tưởng', 150000, 'dune.jpg', 'LS02'),
+('S05', 'Foundation', 'NXB02', 'Khoa học viễn tưởng', 130000, 'foundation.jpg', 'LS02'),
+('S06', 'Neuromancer', 'NXB03', 'Khoa học viễn tưởng', 110000, 'neuromancer.jpg', 'LS02'),
+('S07', 'Đại Việt sử ký', 'NXB01', 'Lịch sử Việt Nam', 180000, 'daiviet.jpg', 'LS03'),
+('S08', 'Chiến tranh thế giới', 'NXB02', 'Lịch sử thế giới', 200000, 'warworld.jpg', 'LS03'),
+('S09', 'Lịch sử Hy Lạp', 'NXB03', 'Lịch sử châu Âu', 170000, 'greece.jpg', 'LS03');
+
+-- Thêm dữ liệu vào bảng DonHang (Đơn hàng)
+INSERT INTO donhang (SoDH, NgayDH, TinhTrang, MaNV, MaKH) VALUES
+('DH01', '2024-09-01', 1, 'NV01', 'KH01'),
+('DH02', '2024-09-02', 2, 'NV02', 'KH02'),
+('DH03', '2024-09-03', 3, 'NV03', 'KH03');
+
+-- Thêm dữ liệu vào bảng ChiTietDonHang (Chi tiết đơn hàng)
+INSERT INTO chitietdonhang (SoDH, MaS, SoLuong, VAT, GiamGia, TongTien) VALUES
+('DH01', 'S01', 2, 10, 5, 190000),
+('DH01', 'S02', 1, 10, 0, 120000),
+('DH02', 'S04', 1, 10, 10, 135000),
+('DH02', 'S05', 2, 10, 5, 247000),
+('DH03', 'S07', 1, 10, 0, 180000);
+
+-- Thêm dữ liệu vào bảng DanhGia (Đánh giá)
+INSERT INTO danhgia (MaDanhGia, NoiDung, DiemDanhGia, NgayDanhGia, MaKH, MaS) VALUES
+('DG01', 'Rất hay, tuyệt vời!', 5, '2024-09-05', 'KH01', 'S01'),
+('DG02', 'Tạm được, không quá ấn tượng', 3, '2024-09-06', 'KH02', 'S04'),
+('DG03', 'Sách chất lượng, dịch vụ tốt', 4, '2024-09-07', 'KH03', 'S07');
+
+
+
+-- Thêm dữ liệu vào bảng Sach (Sách)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+-- Loại sách Văn học (LS01)
+('S01', 'Truyện Kiều', 'NXB01', 'Tác phẩm kinh điển', 100000, 'kieu.jpg', 'LS01'),
+('S02', 'Chí Phèo', 'NXB02', 'Văn học hiện thực', 120000, 'chipheo.jpg', 'LS01'),
+('S03', 'Tắt đèn', 'NXB03', 'Tác phẩm hiện thực', 90000, 'tatden.jpg', 'LS01'),
+
+-- Loại sách Khoa học viễn tưởng (LS02)
+('S04', 'Dune', 'NXB01', 'Khoa học viễn tưởng', 150000, 'dune.jpg', 'LS02'),
+('S05', 'Foundation', 'NXB02', 'Khoa học viễn tưởng', 130000, 'foundation.jpg', 'LS02'),
+('S06', 'Neuromancer', 'NXB03', 'Khoa học viễn tưởng', 110000, 'neuromancer.jpg', 'LS02'),
+
+-- Loại sách Lịch sử (LS03)
+('S07', 'Đại Việt sử ký', 'NXB01', 'Lịch sử Việt Nam', 180000, 'daiviet.jpg', 'LS03'),
+('S08', 'Chiến tranh thế giới', 'NXB02', 'Lịch sử thế giới', 200000, 'warworld.jpg', 'LS03'),
+('S09', 'Lịch sử Hy Lạp', 'NXB03', 'Lịch sử châu Âu', 170000, 'greece.jpg', 'LS03'),
+
+-- Loại sách Giáo dục (LS04)
+('S10', 'Giáo dục công dân', 'NXB01', 'Sách giáo dục về công dân', 70000, 'giaoduccongdan.jpg', 'LS04'),
+('S11', 'Toán học', 'NXB02', 'Sách giáo dục môn Toán', 90000, 'toanhoc.jpg', 'LS04'),
+('S12', 'Văn học Việt Nam', 'NXB03', 'Sách giáo dục môn Văn', 85000, 'vanhocvietnam.jpg', 'LS04'),
+
+-- Loại sách Thiếu nhi (LS05)
+('S13', 'Doraemon', 'NXB01', 'Truyện tranh thiếu nhi', 50000, 'doraemon.jpg', 'LS05'),
+('S14', 'Thám tử lừng danh Conan', 'NXB02', 'Truyện tranh thiếu nhi', 60000, 'conan.jpg', 'LS05'),
+('S15', 'Chú bé rồng', 'NXB03', 'Truyện tranh thiếu nhi', 55000, 'chuberong.jpg', 'LS05'),
+
+-- Loại sách Kinh tế (LS06)
+('S16', 'Người giàu kẻ nghèo', 'NXB01', 'Sách về kinh tế học', 120000, 'richpoor.jpg', 'LS06'),
+('S17', 'Tư bản luận', 'NXB02', 'Sách về kinh tế', 200000, 'tubanluan.jpg', 'LS06'),
+('S18', 'Kinh tế học căn bản', 'NXB03', 'Sách học về kinh tế', 150000, 'kinhtecanban.jpg', 'LS06');
+
+-- Thêm sách thuộc loại Kinh dị (LS07)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S19', 'Dracula', 'NXB01', 'Truyện kinh dị cổ điển', 95000, 'dracula.jpg', 'LS07'),
+('S20', 'IT', 'NXB02', 'Kinh dị của Stephen King', 120000, 'it.jpg', 'LS07'),
+('S21', 'Frankenstein', 'NXB03', 'Tiểu thuyết kinh dị nổi tiếng', 110000, 'frankenstein.jpg', 'LS07');
+
+-- Thêm sách vào các thể loại
+
+-- Thể loại Văn học (LS01)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S22', 'Số Đỏ', 'NXB01', 'Tác phẩm nổi bật của Vũ Trọng Phụng', 85000, 'sodo.jpg', 'LS01'),
+('S23', 'Tô Hoài', 'NXB02', 'Tác phẩm văn học hiện đại', 95000, 'tohai.jpg', 'LS01');
+
+-- Thể loại Khoa học viễn tưởng (LS02)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S24', 'The Martian', 'NXB01', 'Khoa học viễn tưởng về Mars', 140000, 'themartian.jpg', 'LS02'),
+('S25', 'Snow Crash', 'NXB02', 'Khoa học viễn tưởng hiện đại', 130000, 'snowcrash.jpg', 'LS02');
+
+-- Thể loại Lịch sử (LS03)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S26', 'Lịch sử Việt Nam', 'NXB01', 'Tổng quan lịch sử Việt Nam', 190000, 'lichsuVN.jpg', 'LS03'),
+('S27', 'Thế giới trong thế kỷ 20', 'NXB02', 'Lịch sử thế giới', 210000, 'thegioi20.jpg', 'LS03');
+
+-- Thể loại Giáo dục (LS04)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S28', 'Học tốt Toán', 'NXB01', 'Sách giáo dục toán học', 80000, 'hoctot_toan.jpg', 'LS04'),
+('S29', 'Bí quyết học tốt', 'NXB02', 'Phương pháp học hiệu quả', 75000, 'biquyet.jpg', 'LS04');
+
+-- Thể loại Thiếu nhi (LS05)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S30', 'Harry Potter', 'NXB01', 'Truyện thiếu nhi nổi tiếng', 65000, 'harrypotter.jpg', 'LS05'),
+('S31', 'Bibi và những người bạn', 'NXB02', 'Truyện tranh thiếu nhi', 55000, 'bibi.jpg', 'LS05');
+
+-- Thể loại Kinh tế (LS06)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S32', 'Suy nghĩ nhanh và chậm', 'NXB01', 'Kinh tế và tâm lý học', 160000, 'quickslow.jpg', 'LS06'),
+('S33', 'Kinh tế học và xã hội', 'NXB02', 'Phân tích kinh tế xã hội', 180000, 'economics.jpg', 'LS06');
+
+-- Thể loại Kinh dị (LS07)
+INSERT INTO sach (MaS, TenS, MaNXB, MoTa, Gia, HinhAnh, MaLS) VALUES
+('S34', 'The Shining', 'NXB01', 'Kinh dị nổi tiếng của Stephen King', 110000, 'theshining.jpg', 'LS07'),
+('S35', 'Bird Box', 'NXB02', 'Tiểu thuyết kinh dị hiện đại', 120000, 'birdbox.jpg', 'LS07');
