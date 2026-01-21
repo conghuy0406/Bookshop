@@ -1,11 +1,77 @@
-  =>  Template Name    : EShopper - Bootstrap Shop Template
+# Bookshop - Website Bán Sách Online
 
-  =>  Template Link    : https://htmlcodex.com/bootstrap-shop-template
+Dự án xây dựng hệ thống website bán sách trực tuyến với đầy đủ các tính năng cơ bản của một trang thương mại điện tử. Giao diện người dùng thân thiện, hiện đại dựa trên nền tảng Bootstrap và backend xử lý logic bằng PHP thuần.
 
-  =>  Template License : https://htmlcodex.com/license (or read the LICENSE.txt file)
+![Bookshop Screenshot](bootstrap-shop-template.jpg)
 
-  =>  Template Author  : HTML Codex
+## Tính Năng Chính
 
-  =>  Author Website   : https://htmlcodex.com
+* **Quản lý tài khoản:** Đăng ký, Đăng nhập, Cập nhật thông tin.
+* **Sản phẩm:** Tìm kiếm, Lọc theo danh mục, Xem chi tiết, Sắp xếp theo giá.
+* **Giỏ hàng:** Thêm sản phẩm, Cập nhật số lượng, Xóa sản phẩm.
+* **Thanh toán:** Quy trình checkout và tạo hóa đơn mua hàng.
+* **Hệ thống API:** Backend cung cấp API RESTful trả về dữ liệu JSON.
 
-  =>  About HTML Codex : HTML Codex is one of the top creators and publishers of Free HTML templates, HTML landing pages, HTML email templates and HTML snippets in the world. Read more at ( https://htmlcodex.com/about-us )
+## Công Nghệ Sử Dụng
+
+### Frontend
+* **HTML5 / CSS3 / SCSS**
+* **Bootstrap 4**
+* **JavaScript (ES6) / jQuery**
+* **AJAX** (Giao tiếp với API)
+* **Owl Carousel** (Slider)
+
+### Backend
+* **PHP** (Native API)
+* **MySQL** (Database)
+
+## Cấu Trúc Thư Mục
+
+```text
+bookshop/
+├── css/                 # Stylesheets (CSS)
+├── db/                  # Database script (DB_WebBanSach.txt)
+├── img/                 # Hình ảnh giao diện
+├── img-Sach/            # Hình ảnh bìa sách
+├── js/                  # Scripts (Main JS, Libraries)
+├── lib/                 # Thư viện ngoài (OwlCarousel, Easing)
+├── mail/                # PHP Mailer
+├── Php/                 # Backend APIs
+│   ├── server.php       # Cấu hình kết nối Database
+│   ├── api_login.php    # API Đăng nhập
+│   └── ...
+├── scss/                # Bootstrap SCSS sources
+├── user/                # Client-side Logic (Cart, Login, Shop...)
+└── index.html           # Trang chủ
+
+Hướng Dẫn Cài Đặt
+1. Chuẩn bị môi trường
+Cài đặt XAMPP (hoặc WAMP/MAMP) để tạo môi trường server ảo hỗ trợ PHP và MySQL.
+
+2. Cài đặt Source Code
+Tải hoặc Clone dự án về máy.
+
+Copy thư mục dự án vào thư mục htdocs của XAMPP (thường là C:\xampp\htdocs\bookshop).
+
+3. Cấu hình Cơ sở dữ liệu (Database)
+Khởi động Apache và MySQL trong XAMPP Control Panel.
+
+Truy cập http://localhost/phpmyadmin.
+
+Tạo một Database mới tên là: Web_bansach
+
+Chọn Database vừa tạo, vào tab Import và chọn file db/DB_WebBanSach.txt từ thư mục dự án để nhập cấu trúc và dữ liệu mẫu.
+
+4. Kết nối Database
+Mở file Php/server.php và đảm bảo thông tin cấu hình khớp với server của bạn:
+
+PHP
+$DBhost = "localhost";
+$DBuser = "root";
+$DBpassword =""; 
+$DBname="Web_bansach";
+5. Khởi chạy
+Mở trình duyệt và truy cập: http://localhost/bookshop/index.html
+
+Bản Quyền
+Dự án được phát triển dựa trên giao diện EShopper - Bootstrap Shop Template của HTML Codex.
